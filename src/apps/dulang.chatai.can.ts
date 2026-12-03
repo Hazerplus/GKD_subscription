@@ -13,9 +13,11 @@ export default defineGkdApp({
       resetMatch: 'app',
       rules: [
         {
+          action: 'clickCenter', //不响应 clickable 点击事件
+          actionDelay: 500,
           activityIds: 'com.androlua.Main',
           matches:
-            '@[text="今日内不再提示"] -n [text*="公告通知"] < AlertDialog',
+            '@[text="今日内不再提示"][clickable=true] -n [text*="公告通知"] < AlertDialog',
           snapshotUrls: 'https://i.gkd.li/i/35746566',
           exampleUrls: 'https://e.gkd.li/26e56c0f-3a9c-4ce4-87dc-9ad45980d937',
         },
