@@ -549,24 +549,32 @@ export default defineGkdApp({
     },
     {
       key: 17,
-      name: '功能类-自动点击评论区的[展开更多评论]',
+      name: '功能类-自动[展开更多评论]',
+      desc: '某一条评论详情内, 点击底部的[展开更多评论]',
+      fastQuery: true,
+      activityIds: [
+        'com.bilibili.video.story.StoryVideoActivity',
+        'com.bilibili.video.story.StoryTransparentActivity',
+        'com.bilibili.ship.theseus.detail.UnitedBizDetailsActivity',
+        'com.bilibili.ship.theseus.playlist.UnitedPlaylistActivity',
+      ],
       rules: [
         {
-          fastQuery: true,
-          activityIds: [
-            'com.bilibili.video.story.StoryVideoActivity',
-            'com.bilibili.video.story.StoryTransparentActivity',
-            'com.bilibili.ship.theseus.detail.UnitedBizDetailsActivity',
-            'com.bilibili.ship.theseus.playlist.UnitedPlaylistActivity',
-          ],
+          key: 0,
           matches: '@LinearLayout[clickable=true] > [text="展开更多评论"]',
-          exampleUrls: 'https://e.gkd.li/e7b7167e-7623-4079-9f16-fd253f303074',
           snapshotUrls: [
             'https://i.gkd.li/i/22572375',
             'https://i.gkd.li/i/23325508',
             'https://i.gkd.li/i/22573433',
             'https://i.gkd.li/i/23786106',
           ],
+          exampleUrls: 'https://e.gkd.li/e7b7167e-7623-4079-9f16-fd253f303074',
+        },
+        {
+          key: 1,
+          matches:
+            '[text="展开更多评论"] < @View[clickable=true][top<prev.bottom.plus(300)] <<n [vid="fl_tab_pager_container"]',
+          snapshotUrls: 'https://i.gkd.li/i/35903934',
         },
       ],
     },
@@ -820,17 +828,28 @@ export default defineGkdApp({
     },
     {
       key: 26,
-      name: '功能类-折叠评论自动展开',
+      name: '功能类-自动[展开]长评论',
       desc: '字数太多的评论自动点击展开',
+      fastQuery: true,
+      activityIds: 'com.bilibili.ship.theseus.detail.UnitedBizDetailsActivity',
       rules: [
         {
-          fastQuery: true,
+          key: 0,
+          name: '①点击[展开]',
+          actionCd: 2000, //防止节点缓存未销毁导致二次触发
+          matches:
+            '@Button[index=parent.childCount.minus(1)][clickable=true][desc*="展开"] <n View[desc!=null] <n View[childCount>5] <n * <<3 ComposeView < [vid="comment_container"]',
+          snapshotUrls: 'https://i.gkd.li/i/35903016',
+          exampleUrls: 'https://e.gkd.li/f3415817-7785-4f2f-a8c6-d3acf72cad47',
+        },
+        {
+          key: 1,
+          name: '②坐标点击[展开]',
+          actionCdKey: 0, //共享&优先key0冷却状态
           position: {
             left: 'width * 0.1',
             bottom: 'height * 0.1',
           },
-          activityIds:
-            'com.bilibili.ship.theseus.detail.UnitedBizDetailsActivity',
           matches:
             '[vid="comment_message"][text$="展开"][clickable=true][visibleToUser=true]',
           snapshotUrls: 'https://i.gkd.li/i/25314489',
