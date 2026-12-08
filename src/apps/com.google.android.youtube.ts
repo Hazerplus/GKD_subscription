@@ -63,12 +63,13 @@ export default defineGkdApp({
           key: 0,
           name: '视频',
           matches:
-            '[!(getChild(0).getChild(0).desc="Image attachment")] + @[desc="不用了，谢谢" || desc="关闭" || desc="我暂时不要" || desc="Close" || desc="No thanks" || desc="I’ll pass this time"][clickable=true] <3 ViewGroup <<(-n+8) [vid="bottom_ui_container" || vid="custom"]',
+            '[!(getChild(0).getChild(0).desc="Image attachment")] + @[desc="不用了，谢谢" || desc="关闭" || desc="我暂时不要" || desc="Close" || desc="No thanks" || desc="I’ll pass this time"][clickable=true] <(2,3) ViewGroup <<(-n+8) [vid="bottom_ui_container" || vid="custom"]',
           snapshotUrls: [
             'https://i.gkd.li/i/13797512',
             'https://i.gkd.li/i/19578085',
             'https://i.gkd.li/i/25865404',
             'https://i.gkd.li/i/28486200',
+            'https://i.gkd.li/i/35924966',
           ],
           // excludeSnapshotUrls: 'https://i.gkd.li/i/21978683',
           exampleUrls: 'https://e.gkd.li/1292c8c9-26e3-4053-bec4-e5ebe50cde8e',
@@ -180,15 +181,23 @@ export default defineGkdApp({
     {
       key: 8,
       name: '局部广告',
+      fastQuery: true,
+      activityIds:
+        'com.google.android.apps.youtube.app.watchwhile.MainActivity',
       rules: [
         {
-          fastQuery: true,
-          activityIds:
-            'com.google.android.apps.youtube.app.watchwhile.MainActivity',
+          key: 0,
           matches:
             '@ImageView[clickable=true][index=parent.childCount.minus(1)] - [desc="更多选项"] < ViewGroup[childCount=2] < * < [vid="panel_header"]',
           snapshotUrls: 'https://i.gkd.li/i/23787178',
           excludeSnapshotUrls: 'https://i.gkd.li/i/25461943', // 误触(已修复)
+        },
+        {
+          key: 1,
+          matches:
+            '@ViewGroup[desc="Close"] <n ViewGroup < ViewGroup <2 [vid="results"]',
+          snapshotUrls: 'https://i.gkd.li/i/35990401',
+          exampleUrls: 'https://e.gkd.li/46fb2beb-5c07-416a-b83c-2a28c4d12cbb',
         },
       ],
     },
