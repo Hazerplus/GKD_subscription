@@ -100,12 +100,25 @@ export default defineGkdApp({
           key: 5,
           activityIds: '.activity.QPublicFragmentActivity',
           matches:
-            'ImageView[clickable=true][width<87 && height<87] - [text^="立即" || text^="马上" || text*="查看"][text.length<6]',
+            '@ImageView[clickable=true][width<87 && height<87] - [text^="立即" || text^="马上" || text*="查看"][text.length<6]',
           snapshotUrls: 'https://i.gkd.li/i/36482738', //立即参与
           exampleUrls: 'https://e.gkd.li/7007c684-1a9c-4835-a6d5-f0a5c00fca1e',
         },
         {
           key: 6,
+          activityIds:
+            'com.qzone.reborn.feedpro.activity.QzoneFriendFeedProActivity',
+          position: {
+            left: 'width * 0.9',
+            top: 'height * 0.5',
+          },
+          matches:
+            '@[desc*="广告"] <3 ViewGroup + [visibleToUser=true] > [text="今日"] -n [text="总量"]',
+          snapshotUrls: 'https://i.gkd.li/i/36618707',
+          exampleUrls: 'https://e.gkd.li/6224cb65-18e8-4b7b-981d-75edfe9d38d4',
+        },
+        {
+          key: 7,
           actionDelay: 500, //太早点击,动画未加载完容易误触
           activityIds: '.activity.QPublicFragmentActivity',
           matches:
